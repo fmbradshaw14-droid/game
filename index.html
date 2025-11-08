@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Platform Fighter - Web Edition</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <div class="start-screen" id="startScreen">
+            <h1>🎮 Platform Fighter</h1>
+            <div class="player-setup">
+                <div class="player-input">
+                    <label for="player1Name">Player 1 Name:</label>
+                    <input type="text" id="player1Name" placeholder="Enter name" maxlength="15" value="Player 1">
+                </div>
+                <div class="player-input">
+                    <label for="player2Name">Player 2 Name:</label>
+                    <input type="text" id="player2Name" placeholder="Enter name" maxlength="15" value="Player 2">
+                </div>
+            </div>
+            <button id="startButton" class="start-button">Start Game</button>
+            <div class="controls-info">
+                <h3>Controls</h3>
+                <div class="controls-grid">
+                    <div>
+                        <strong>Player 1:</strong><br>
+                        A/D = Move<br>
+                        W = Jump<br>
+                        S = Attack
+                    </div>
+                    <div>
+                        <strong>Player 2:</strong><br>
+                        ←/→ = Move<br>
+                        ↑ = Jump<br>
+                        ↓ = Attack
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="game-screen" id="gameScreen" style="display: none;">
+            <div class="hud">
+                <div class="player-hud player1-hud">
+                    <div class="player-name" id="player1NameDisplay"></div>
+                    <div class="health-bar-container">
+                        <div class="health-bar" id="player1HealthBar">
+                            <div class="health-fill" id="player1HealthFill"></div>
+                        </div>
+                        <span class="health-text" id="player1HealthText">100%</span>
+                    </div>
+                    <div class="weapon-info" id="player1Weapon">Weapon: Fists</div>
+                </div>
+                <div class="player-hud player2-hud">
+                    <div class="player-name" id="player2NameDisplay"></div>
+                    <div class="health-bar-container">
+                        <div class="health-bar" id="player2HealthBar">
+                            <div class="health-fill" id="player2HealthFill"></div>
+                        </div>
+                        <span class="health-text" id="player2HealthText">100%</span>
+                    </div>
+                    <div class="weapon-info" id="player2Weapon">Weapon: Fists</div>
+                </div>
+            </div>
+            <canvas id="gameCanvas"></canvas>
+            <div class="items-indicator">
+                <div class="item-count">Items on field: <span id="itemCount">0</span></div>
+            </div>
+        </div>
+
+        <div class="game-over-screen" id="gameOverScreen" style="display: none;">
+            <h1 id="winnerText"></h1>
+            <button id="restartButton" class="start-button">Play Again</button>
+        </div>
+    </div>
+    <script src="game.js"></script>
+</body>
+</html>
+
