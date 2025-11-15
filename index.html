@@ -3,78 +3,145 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Platform Fighter - Web Edition</title>
+    <title>Microsoft Flight Simulator - Web Edition</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="game-container">
-        <div class="start-screen" id="startScreen">
-            <h1>🎮 Platform Fighter</h1>
-            <div class="player-setup">
-                <div class="player-input">
-                    <label for="player1Name">Player 1 Name:</label>
-                    <input type="text" id="player1Name" placeholder="Enter name" maxlength="15" value="Player 1">
-                </div>
-                <div class="player-input">
-                    <label for="player2Name">Player 2 Name:</label>
-                    <input type="text" id="player2Name" placeholder="Enter name" maxlength="15" value="Player 2">
-                </div>
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loading-content">
+            <h1>FLIGHT SIMULATOR</h1>
+            <p>Initializing flight systems...</p>
+            <div class="loading-bar">
+                <div class="loading-progress" id="loadingProgress"></div>
             </div>
-            <button id="startButton" class="start-button">Start Game</button>
-            <div class="controls-info">
-                <h3>Controls</h3>
-                <div class="controls-grid">
-                    <div>
-                        <strong>Player 1:</strong><br>
-                        A/D = Move<br>
-                        W = Jump<br>
-                        S = Attack
-                    </div>
-                    <div>
-                        <strong>Player 2:</strong><br>
-                        ←/→ = Move<br>
-                        ↑ = Jump<br>
-                        ↓ = Attack
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="game-screen" id="gameScreen" style="display: none;">
-            <div class="hud">
-                <div class="player-hud player1-hud">
-                    <div class="player-name" id="player1NameDisplay"></div>
-                    <div class="health-bar-container">
-                        <div class="health-bar" id="player1HealthBar">
-                            <div class="health-fill" id="player1HealthFill"></div>
-                        </div>
-                        <span class="health-text" id="player1HealthText">100%</span>
-                    </div>
-                    <div class="weapon-info" id="player1Weapon">Weapon: Fists</div>
-                </div>
-                <div class="player-hud player2-hud">
-                    <div class="player-name" id="player2NameDisplay"></div>
-                    <div class="health-bar-container">
-                        <div class="health-bar" id="player2HealthBar">
-                            <div class="health-fill" id="player2HealthFill"></div>
-                        </div>
-                        <span class="health-text" id="player2HealthText">100%</span>
-                    </div>
-                    <div class="weapon-info" id="player2Weapon">Weapon: Fists</div>
-                </div>
-            </div>
-            <canvas id="gameCanvas"></canvas>
-            <div class="items-indicator">
-                <div class="item-count">Items on field: <span id="itemCount">0</span></div>
-            </div>
-        </div>
-
-        <div class="game-over-screen" id="gameOverScreen" style="display: none;">
-            <h1 id="winnerText"></h1>
-            <button id="restartButton" class="start-button">Play Again</button>
         </div>
     </div>
+
+    <div id="mainMenu" class="menu-screen" style="display: none;">
+        <div class="menu-content">
+            <h1 class="game-title">FLIGHT SIMULATOR</h1>
+            <p class="game-subtitle">Web Edition - Realistic Flight Simulation</p>
+            
+            <div class="menu-section">
+                <label for="aircraftSelect">Select Aircraft:</label>
+                <select id="aircraftSelect" class="menu-select">
+                    <option value="cessna">Cessna 172</option>
+                    <option value="fighter">F-16 Fighting Falcon</option>
+                    <option value="airliner">Boeing 737</option>
+                    <option value="helicopter">Bell 206 Helicopter</option>
+                </select>
+            </div>
+
+            <div class="menu-section">
+                <label for="cameraSelect">Camera View:</label>
+                <select id="cameraSelect" class="menu-select">
+                    <option value="cockpit">Cockpit View</option>
+                    <option value="chase">Chase Camera</option>
+                    <option value="external">External View</option>
+                </select>
+            </div>
+
+            <div class="menu-buttons">
+                <button id="startButton" class="menu-button">Start Flight</button>
+                <button id="controlsButton" class="menu-button">Controls</button>
+            </div>
+
+            <div id="joystickStatus" class="joystick-status">Joystick: Not Connected</div>
+        </div>
+    </div>
+
+    <div id="controlsScreen" class="menu-screen" style="display: none;">
+        <div class="menu-content">
+            <h2>Controls</h2>
+            <div class="controls-section">
+                <h3>Keyboard Controls</h3>
+                <p><strong>W / S</strong> - Increase / Decrease Throttle</p>
+                <p><strong>Arrow Up / Down</strong> or <strong>I / K</strong> - Pitch Up / Down</p>
+                <p><strong>Arrow Left / Right</strong> or <strong>J / L</strong> - Roll Left / Right</p>
+                <p><strong>Q / E</strong> - Yaw Left / Right</p>
+                <p><strong>= / -</strong> - Fine Throttle Control</p>
+                <p><strong>C</strong> - Cycle Camera Views</p>
+                <p><strong>P</strong> - Pause / Unpause</p>
+            </div>
+            <div class="controls-section">
+                <h3>Joystick Support</h3>
+                <p>This simulator supports standard flight joysticks including:</p>
+                <ul>
+                    <li><strong>AV8R-01</strong> - Full support with proper axis mapping</li>
+                    <li><strong>Standard Gamepads</strong> - Left stick for pitch/roll, triggers for throttle</li>
+                    <li><strong>Other Flight Joysticks</strong> - Automatic detection and mapping</li>
+                </ul>
+                <p><strong>Note:</strong> Connect your joystick before starting the flight for best experience.</p>
+            </div>
+            <button id="backToMenuButton" class="menu-button">Back to Menu</button>
+        </div>
+    </div>
+
+    <div id="gameContainer" style="display: none;">
+        <div id="hud" class="hud">
+            <!-- Flight Instruments -->
+            <div class="instruments-panel">
+                <div class="instrument">
+                    <div class="instrument-label">Airspeed</div>
+                    <div class="instrument-value" id="airspeed">0</div>
+                    <div class="instrument-unit">kts</div>
+                </div>
+                <div class="instrument">
+                    <div class="instrument-label">Altitude</div>
+                    <div class="instrument-value" id="altitude">0</div>
+                    <div class="instrument-unit">ft</div>
+                </div>
+                <div class="instrument">
+                    <div class="instrument-label">Heading</div>
+                    <div class="instrument-value" id="heading">000</div>
+                    <div class="instrument-unit">°</div>
+                </div>
+                <div class="instrument">
+                    <div class="instrument-label">Vertical Speed</div>
+                    <div class="instrument-value" id="verticalSpeed">0</div>
+                    <div class="instrument-unit">fpm</div>
+                </div>
+                <div class="instrument">
+                    <div class="instrument-label">Throttle</div>
+                    <div class="instrument-value" id="throttle">0</div>
+                    <div class="instrument-unit">%</div>
+                </div>
+                <div class="instrument">
+                    <div class="instrument-label">RPM</div>
+                    <div class="instrument-value" id="rpm">0</div>
+                    <div class="instrument-unit">rpm</div>
+                </div>
+            </div>
+
+            <!-- Artificial Horizon -->
+            <div class="artificial-horizon" id="artificialHorizon">
+                <div class="horizon-line"></div>
+                <div class="horizon-indicator"></div>
+            </div>
+
+            <!-- Compass -->
+            <div class="compass" id="compass">
+                <div class="compass-rose"></div>
+                <div class="compass-needle"></div>
+            </div>
+
+            <!-- Throttle Indicator -->
+            <div class="throttle-indicator">
+                <div class="throttle-bar">
+                    <div class="throttle-fill" id="throttleBar"></div>
+                </div>
+                <div class="throttle-label">Throttle</div>
+            </div>
+
+            <!-- Info Panel -->
+            <div class="info-panel">
+                <div id="aircraftName" class="aircraft-name">Cessna 172</div>
+                <div id="joystickStatus" class="joystick-status-hud">Joystick: Not Connected</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script src="game.js"></script>
 </body>
 </html>
-
